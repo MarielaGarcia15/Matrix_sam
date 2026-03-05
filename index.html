@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>PARA MI LOVE</title>
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    background:black;
+}
+canvas{
+    display:block;
+}
+</style>
+</head>
+<body>
+
+<canvas id="matrix"></canvas>
+
+<script>
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const letras = "TEAMO";
+const letrasArray = letras.split("");
+
+const fontSize = 18;
+const columnas = canvas.width / fontSize;
+
+const gotas = [];
+for(let i = 0; i < columnas; i++){
+    gotas[i] = 1;
+}
+
+const mensaje = "TE AMO\nSAMUEL BENAVIDES";
+
+function draw(){
+
+    ctx.fillStyle = "rgba(0,0,0,0.05)";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    ctx.fillStyle = "#0F0";
+    ctx.font = fontSize + "px monospace";
+
+    for(let i = 0; i < gotas.length; i++){
+
+        const texto = letrasArray[Math.floor(Math.random()*letrasArray.length)];
+
+        ctx.fillText(texto, i*fontSize, gotas[i]*fontSize);
+
+        if(gotas[i]*fontSize > canvas.height && Math.random() > 0.975){
+            gotas[i] = 0;
+        }
+
+        gotas[i]++;
+    }
+
+    // Mostrar mensaje en el centro
+    ctx.fillStyle = " #2BF011";
+    ctx.font = "bold 50px monospace";
+    ctx.textAlign = "center";
+
+    const lineas = mensaje.split("\n");
+    lineas.forEach((linea, index)=>{
+        ctx.fillText(linea, canvas.width/2, canvas.height/2 + index*70);
+    });
+}
+
+setInterval(draw, 35);
+
+</script>
+
+</body>
+</html>
